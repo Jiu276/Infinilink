@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Infinilink</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <div class="logo">
+                        <span class="logo-text">Infinilink</span>
+                        <div class="logo-icon">∞</div>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="products-header">
+        <div class="container">
+            <h1>Product Recommendations</h1>
+            <p>Curated selections of the best technology products, tested and reviewed by our experts</p>
+        </div>
+    </section>
+
+    <section class="products-content">
+        <div class="container">
+            <div class="products-layout">
+                <aside class="products-sidebar">
+                    <div class="filter-widget">
+                        <h3>Filter Products</h3>
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="smartphones" checked>
+                                <span class="checkmark"></span>
+                                Smartphones
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="laptops" checked>
+                                <span class="checkmark"></span>
+                                Laptops
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="audio" checked>
+                                <span class="checkmark"></span>
+                                Audio
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="gaming" checked>
+                                <span class="checkmark"></span>
+                                Gaming
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="accessories" checked>
+                                <span class="checkmark"></span>
+                                Accessories
+                            </label>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="under-500">
+                                <span class="checkmark radio"></span>
+                                Under $500
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="500-1000">
+                                <span class="checkmark radio"></span>
+                                $500 - $1,000
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="1000-2000">
+                                <span class="checkmark radio"></span>
+                                $1,000 - $2,000
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="over-2000">
+                                <span class="checkmark radio"></span>
+                                Over $2,000
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="all" checked>
+                                <span class="checkmark radio"></span>
+                                All Prices
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Rating</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="5-star">
+                                <span class="checkmark radio"></span>
+                                5 Stars
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4-star">
+                                <span class="checkmark radio"></span>
+                                4+ Stars
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="3-star">
+                                <span class="checkmark radio"></span>
+                                3+ Stars
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="all" checked>
+                                <span class="checkmark radio"></span>
+                                All Ratings
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="products-main">
+                    <div class="products-controls">
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Search products..." id="productSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="sort-container">
+                            <select class="sort-select" id="sortSelect">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Smartphones -->
+                        <div class="product-card" data-category="smartphones" data-price="1199" data-rating="4.5">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=300&fit=crop" alt="iPhone 15 Pro Max">
+                                <div class="product-badge">Editor's Choice</div>
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Smartphones</div>
+                                <h3><a href="product-iphone-15-pro-max.html">iPhone 15 Pro Max</a></h3>
+                                <p class="product-description">Apple's most advanced iPhone with titanium design, 5x zoom camera, and A17 Pro chip for unmatched performance.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star-half-alt\"></i>
+                                    </div>
+                                    <span class="rating-text">4.5 (324 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$1,199</span>
+                                    <span class="original-price">$1,299</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>\n                            </div>\n                        </div>
+
+                        <div class="product-card" data-category="laptops" data-price="2099" data-rating="4.8">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=300&fit=crop" alt="MacBook Pro 16 M3">
+                                <div class="product-badge best-value">Best Value</div>
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Laptops</div>
+                                <h3><a href="product-macbook-pro-16.html">MacBook Pro 16\" M3</a></h3>
+                                <p class="product-description">Powerful laptop with M3 chip, Liquid Retina XDR display, and up to 18 hours of battery life for professional work.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                    </div>
+                                    <span class="rating-text">4.8 (156 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$2,099</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="audio" data-price="399" data-rating="4.6">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Sony WH-1000XM5">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Audio</div>
+                                <h3><a href="product-sony-wh1000xm5.html">Sony WH-1000XM5</a></h3>
+                                <p class="product-description">Premium wireless noise-canceling headphones with industry-leading ANC and 30-hour battery life.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star-half-alt\"></i>
+                                    </div>
+                                    <span class="rating-text">4.6 (892 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$399</span>
+                                    <span class="original-price">$449</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="gaming" data-price="1899" data-rating="4.7">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=300&fit=crop" alt="ASUS ROG Strix Gaming Laptop">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Gaming</div>
+                                <h3><a href="product-asus-rog-strix.html">ASUS ROG Strix G16 Gaming Laptop</a></h3>
+                                <p class="product-description">High-performance gaming laptop with RTX 4070, 16GB RAM, and 144Hz display for competitive gaming.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star-half-alt\"></i>
+                                    </div>
+                                    <span class="rating-text">4.7 (203 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$1,899</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="smartphones" data-price="899" data-rating="4.4">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop" alt="Google Pixel 8 Pro">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Smartphones</div>
+                                <h3><a href="product-pixel-8-pro.html">Google Pixel 8 Pro</a></h3>
+                                <p class="product-description">Google's flagship with advanced AI features, exceptional camera capabilities, and pure Android experience.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"far fa-star\"></i>
+                                    </div>
+                                    <span class="rating-text">4.4 (267 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$899</span>
+                                    <span class="original-price">$999</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="accessories" data-price="129" data-rating="4.3">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&h=300&fit=crop" alt="Wireless Charging Pad">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Accessories</div>
+                                <h3><a href="product-wireless-charger.html">Premium Wireless Charging Station</a></h3>
+                                <p class="product-description">3-in-1 wireless charging station for iPhone, AirPods, and Apple Watch with fast charging support.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"far fa-star\"></i>
+                                    </div>
+                                    <span class="rating-text">4.3 (445 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$129</span>
+                                    <span class="original-price">$149</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="audio" data-price="179" data-rating="4.5">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=300&fit=crop" alt="AirPods Pro">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Audio</div>
+                                <h3><a href="product-airpods-pro.html">AirPods Pro (2nd Generation)</a></h3>
+                                <p class="product-description">Apple's premium wireless earbuds with active noise cancellation and spatial audio support.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star-half-alt\"></i>
+                                    </div>
+                                    <span class="rating-text">4.5 (1,234 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$179</span>
+                                    <span class="original-price">$249</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="laptops" data-price="1299" data-rating="4.6">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" alt="Dell XPS 13">
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Laptops</div>
+                                <h3><a href="product-dell-xps13.html">Dell XPS 13 (2024)</a></h3>
+                                <p class="product-description">Ultra-portable laptop with 13.4\" InfinityEdge display, Intel Core i7, and premium build quality.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star-half-alt\"></i>
+                                    </div>
+                                    <span class="rating-text">4.6 (98 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$1,299</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-category="gaming" data-price="499" data-rating="4.8">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&h=300&fit=crop" alt="PlayStation 5">
+                                <div class="product-badge">Hot Deal</div>
+                                <div class="product-actions">
+                                    <button class="action-btn favorite"><i class="far fa-heart"></i></button>
+                                    <button class="action-btn compare"><i class="fas fa-exchange-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Gaming</div>
+                                <h3><a href="product-ps5.html">Sony PlayStation 5</a></h3>
+                                <p class="product-description">Next-generation gaming console with lightning-fast SSD, 4K gaming, and revolutionary DualSense controller.</p>
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                        <i class=\"fas fa-star\"></i>
+                                    </div>
+                                    <span class="rating-text">4.8 (567 reviews)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$499</span>
+                                </div>
+                                <div class="product-buttons">
+                                    <a href="#" class="btn btn-primary">View Details</a>
+                                    <a href="#" class="btn btn-secondary">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                            Previous
+                        </button>
+                        <div class="pagination-numbers">
+                            <span class="page-number active">1</span>
+                            <span class="page-number">2</span>
+                            <span class="page-number">3</span>
+                            <span class="pagination-dots">...</span>
+                            <span class="page-number">12</span>
+                        </div>
+                        <button class="pagination-btn" id="nextBtn">
+                            Next
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-text">Infinilink</span>
+                        <div class="logo-icon">∞</div>
+                    </div>
+                    <p>Your trusted source for technology insights and product recommendations.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="products.html?category=laptops">Laptops & PCs</a></li>
+                        <li><a href="products.html?category=smartphones">Smartphones</a></li>
+                        <li><a href="products.html?category=audio">Audio</a></li>
+                        <li><a href="products.html?category=gaming">Gaming</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@infinilink.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> New York, NY</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinilink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
